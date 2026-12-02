@@ -1,0 +1,7 @@
+export enum AttendDataSource {
+  DEVICE_ADMS = "DEVICE_ADMS",
+  DEVICE_TCP = "DEVICE_TCP",
+  DEVICE_SDK = "DEVICE_SDK",
+  MANUAL = "MANUAL",
+  IMPORT = "IMPORT",
+}

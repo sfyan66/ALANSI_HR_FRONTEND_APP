@@ -1,0 +1,38 @@
+import { PunchAssignmentRole } from "../../enums/punch-assignment-role";
+import { punchAssignmentSchema } from "./schema";
+
+export const punchAssignmentsResource = {
+  name: "punch-assignments",
+  label: "Punch Assignments",
+  primaryKey: "punchAssignId",
+
+  fields: [
+    { name: "punchId", label: "Punch", type: "number", list: true, form: true },
+    {
+      name: "dailyShiftInstanceId",
+      label: "Daily Shift Instance",
+      type: "text",
+      list: true,
+      form: true,
+    },
+    {
+      name: "role",
+      label: "Role",
+      type: "select",
+      list: true,
+      form: true,
+      options: Object.values(PunchAssignmentRole).map((value) => ({
+        label: value,
+        value,
+      })),
+    },
+    {
+      name: "isReused",
+      label: "Reused",
+      type: "boolean",
+      list: true,
+      form: true,
+    },
+  ],
+  formSchema: punchAssignmentSchema,
+};

@@ -1,0 +1,48 @@
+import { ResourceConfig } from "@/types/resource";
+import { AttendDeviceCommandType } from "../../enums/attend-device-command-type";
+import { attendDeviceCommandSchema } from "./schema";
+
+export const attendDeviceCommandsResource = {
+  name: "attend-device-commands",
+  label: "Device Commands",
+  primaryKey: "deviceCommandId",
+
+  fields: [
+    {
+      name: "name",
+      label: "Name",
+      type: "text",
+      list: true,
+      form: true,
+      sortable: true,
+      required: true,
+    },
+    {
+      name: "description",
+      label: "Description",
+      type: "text",
+      list: false,
+      form: true,
+    },
+    {
+      name: "commandType",
+      label: "Command Type",
+      type: "select",
+      list: true,
+      form: true,
+      options: Object.values(AttendDeviceCommandType).map((value) => ({
+        label: value,
+        value,
+      })),
+    },
+    {
+      name: "devicecmd",
+      label: "Device Command",
+      type: "text",
+      list: false,
+      form: true,
+      required: true,
+    },
+  ],
+  formSchema: attendDeviceCommandSchema,
+} satisfies ResourceConfig;
