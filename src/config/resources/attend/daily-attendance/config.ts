@@ -1,6 +1,9 @@
 import { ResourceConfig } from "@/types/resource";
 import { DailyAttendanceStatus } from "../../enums/daily-attendance-status";
-import { dailyAttendanceSchema } from "./schema";
+import {
+  dailyAttendanceCreateSchema,
+  dailyAttendanceUpdateSchema,
+} from "./schema";
 
 export const dailyAttendancesResource = {
   name: "daily-attendances",
@@ -119,5 +122,8 @@ export const dailyAttendancesResource = {
       form: false,
     },
   ],
-  formSchema: dailyAttendanceSchema,
+  schemas: {
+    create: dailyAttendanceCreateSchema,
+    update: dailyAttendanceUpdateSchema,
+  },
 } satisfies ResourceConfig;

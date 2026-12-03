@@ -1,5 +1,8 @@
 import { ResourceConfig } from "@/types/resource";
-import { shiftAssignmentSchema } from "./schema";
+import {
+  shiftAssignmentCreateSchema,
+  shiftAssignmentUpdateSchema,
+} from "./schema";
 
 export const shiftAssignmentsResource = {
   name: "shift-assignments",
@@ -47,5 +50,8 @@ export const shiftAssignmentsResource = {
       form: true,
     },
   ],
-  formSchema: shiftAssignmentSchema,
+  schemas: {
+    create: shiftAssignmentCreateSchema,
+    update: shiftAssignmentUpdateSchema,
+  },
 } satisfies ResourceConfig;

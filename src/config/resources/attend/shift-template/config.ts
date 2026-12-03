@@ -1,5 +1,5 @@
 import { ResourceConfig } from "@/types/resource";
-import { shiftTemplateSchema } from "./schema";
+import { shiftTemplateCreateSchema, shiftTemplateUpdateSchema } from "./schema";
 
 export const shiftTemplatesResource = {
   name: "shift-templates",
@@ -31,5 +31,8 @@ export const shiftTemplatesResource = {
       form: true,
     },
   ],
-  formSchema: shiftTemplateSchema,
+  schemas: {
+    create: shiftTemplateCreateSchema,
+    update: shiftTemplateUpdateSchema,
+  },
 } satisfies ResourceConfig;

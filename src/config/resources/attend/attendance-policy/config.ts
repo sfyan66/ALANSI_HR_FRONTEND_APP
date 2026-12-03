@@ -1,6 +1,9 @@
 import type { ResourceConfig } from "@/types/resource";
 import { LateCalculationMode } from "../../enums/late-calculation-mode";
-import { attendancePolicySchema } from "./schema";
+import {
+  attendancePolicyCreateSchema,
+  attendancePolicyUpdateSchema,
+} from "./schema";
 
 export const attendancePoliciesResource = {
   name: "attendance-policies",
@@ -72,5 +75,8 @@ export const attendancePoliciesResource = {
       form: true,
     },
   ],
-  formSchema: attendancePolicySchema,
+  schemas: {
+    create: attendancePolicyCreateSchema,
+    update: attendancePolicyUpdateSchema,
+  },
 } satisfies ResourceConfig;

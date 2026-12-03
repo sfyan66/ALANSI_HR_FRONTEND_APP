@@ -1,24 +1,77 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
 import { PeriodAttendanceStatus } from "../../enums/period-attendance-status";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const dailyShiftInstanceSchema = z.object({
-  attendUserId: z.string().min(1),
-  workDate: z.date(),
-  dailyAttendId: z.string().optional(),
-  shiftPeriodId: z.string().optional(),
-  periodNumber: z.number().int(),
-  scheduledStart: z.date(),
-  scheduledEnd: z.date(),
-  lateGraceMinutes: z.number().int(),
-  earlyLeaveGraceMinutes: z.number().int(),
-  startMinute: z.number().int(),
-  endMinute: z.number().int(),
-  endDayOffset: z.number().int(),
-  actualEntry: z.number().int().optional(),
-  actualExit: z.number().int().optional(),
-  lateMinutes: z.number().int(),
-  earlyLeaveMinutes: z.number().int(),
-  workedMinutes: z.number().int(),
-  status: z.enum(PeriodAttendanceStatus),
-  policySnapshot: z.record(z.string(), z.unknown()).optional(),
+export const dailyShiftInstanceBaseSchema = Type.Object({
+  attendUserId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  workDate: Type.Date({
+    errorMessage: defaultErrorMessages.dateMessage,
+  }),
+  dailyAttendId: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  shiftPeriodId: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  periodNumber: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  scheduledStart: Type.Date({
+    errorMessage: defaultErrorMessages.dateMessage,
+  }),
+  scheduledEnd: Type.Date({
+    errorMessage: defaultErrorMessages.dateMessage,
+  }),
+  lateGraceMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  earlyLeaveGraceMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  startMinute: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  endMinute: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  endDayOffset: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  actualEntry: Type.Optional(
+    Type.Integer({
+      errorMessage: defaultErrorMessages.numberMessage,
+    }),
+  ),
+  actualExit: Type.Optional(
+    Type.Integer({
+      errorMessage: defaultErrorMessages.numberMessage,
+    }),
+  ),
+  lateMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  earlyLeaveMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  workedMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  status: Type.Enum(PeriodAttendanceStatus, {
+    errorMessage: defaultErrorMessages.enumMessage,
+  }),
+  policySnapshot: Type.Optional(
+    Type.Record(Type.String(), Type.Unknown(), {
+      errorMessage: defaultErrorMessages.objectMessage,
+    }),
+  ),
 });
+
+export const dailyShiftInstanceCreateSchema = dailyShiftInstanceBaseSchema;
+export const dailyShiftInstanceUpdateSchema = Type.Partial(dailyShiftInstanceBaseSchema);

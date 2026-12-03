@@ -1,9 +1,29 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const employeeAccountSchema = z.object({
-  mainAccountCode: z.string().min(1),
-  accountCode: z.string().min(1),
-  accountName: z.string().min(1),
-  iasUser: z.string().min(1),
-  employeeId: z.string().optional(),
+export const employeeAccountBaseSchema = Type.Object({
+  mainAccountCode: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  accountCode: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  accountName: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  iasUser: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  employeeId: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
 });
+
+export const employeeAccountCreateSchema = employeeAccountBaseSchema;
+export const employeeAccountUpdateSchema = Type.Partial(employeeAccountBaseSchema);

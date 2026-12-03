@@ -1,5 +1,8 @@
 import { ResourceConfig } from "@/types/resource";
-import { attendanceDeviceSchema } from "./schema";
+import {
+  attendanceDeviceCreateSchema,
+  attendanceDeviceUpdateSchema,
+} from "./schema";
 import { AttendanceDeviceModel } from "../../enums/attendance-device-model";
 
 export const attendanceDevicesResource = {
@@ -51,5 +54,8 @@ export const attendanceDevicesResource = {
       form: true,
     },
   ],
-  formSchema: attendanceDeviceSchema,
+  schemas: {
+    create: attendanceDeviceCreateSchema,
+    update: attendanceDeviceUpdateSchema,
+  },
 } satisfies ResourceConfig;

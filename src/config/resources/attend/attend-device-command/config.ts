@@ -1,6 +1,9 @@
 import { ResourceConfig } from "@/types/resource";
 import { AttendDeviceCommandType } from "../../enums/attend-device-command-type";
-import { attendDeviceCommandSchema } from "./schema";
+import {
+  attendDeviceCommandCreateSchema,
+  attendDeviceCommandUpdateSchema,
+} from "./schema";
 
 export const attendDeviceCommandsResource = {
   name: "attend-device-commands",
@@ -44,5 +47,8 @@ export const attendDeviceCommandsResource = {
       required: true,
     },
   ],
-  formSchema: attendDeviceCommandSchema,
+  schemas: {
+    create: attendDeviceCommandCreateSchema,
+    update: attendDeviceCommandUpdateSchema,
+  },
 } satisfies ResourceConfig;

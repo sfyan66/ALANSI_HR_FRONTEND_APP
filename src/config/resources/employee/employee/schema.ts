@@ -1,10 +1,33 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const employeeSchema = z.object({
-  departmentId: z.string().optional(),
-  warehouseId: z.string().optional(),
-  firstWorkingDay: z.date(),
-  lastWorkingDay: z.date().optional(),
-  isActive: z.boolean(),
-  divisionId: z.string().min(1),
+export const employeeBaseSchema = Type.Object({
+  departmentId: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  warehouseId: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  firstWorkingDay: Type.Date({
+    errorMessage: defaultErrorMessages.dateMessage,
+  }),
+  lastWorkingDay: Type.Optional(
+    Type.Date({
+      errorMessage: defaultErrorMessages.dateMessage,
+    }),
+  ),
+  isActive: Type.Boolean({
+    errorMessage: defaultErrorMessages.booleanMessage,
+  }),
+  divisionId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
 });
+
+export const employeeCreateSchema = employeeBaseSchema;
+export const employeeUpdateSchema = Type.Partial(employeeBaseSchema);

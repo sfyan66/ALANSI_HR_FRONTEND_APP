@@ -1,5 +1,5 @@
 import type { ResourceConfig } from "@/types/resource";
-import { employeeSchema } from "./schema";
+import { employeeCreateSchema, employeeUpdateSchema } from "./schema";
 
 export const employeesResource = {
   name: "employees",
@@ -54,5 +54,5 @@ export const employeesResource = {
     },
   ],
 
-  formSchema: employeeSchema,
+  schemas: { create: employeeCreateSchema, update: employeeUpdateSchema },
 } satisfies ResourceConfig;

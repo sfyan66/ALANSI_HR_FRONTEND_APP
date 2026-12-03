@@ -1,6 +1,9 @@
 import { ResourceConfig } from "@/types/resource";
 import { DeviceCommandExecutionStatus } from "../../enums/device-command-execution-status";
-import { deviceCommandExecutionSchema } from "./schema";
+import {
+  deviceCommandExecutionCreateSchema,
+  deviceCommandExecutionUpdateSchema,
+} from "./schema";
 
 export const deviceCommandExecutionsResource = {
   name: "device-command-executions",
@@ -63,5 +66,8 @@ export const deviceCommandExecutionsResource = {
       form: false,
     },
   ],
-  formSchema: deviceCommandExecutionSchema,
+  schemas: {
+    create: deviceCommandExecutionCreateSchema,
+    update: deviceCommandExecutionUpdateSchema,
+  },
 } satisfies ResourceConfig;

@@ -1,7 +1,20 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const shiftTemplateSchema = z.object({
-  name: z.string().min(1),
-  description: z.string().optional(),
-  isActive: z.boolean(),
+export const shiftTemplateBaseSchema = Type.Object({
+  name: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  description: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  isActive: Type.Boolean({
+    errorMessage: defaultErrorMessages.booleanMessage,
+  }),
 });
+
+export const shiftTemplateCreateSchema = shiftTemplateBaseSchema;
+export const shiftTemplateUpdateSchema = Type.Partial(shiftTemplateBaseSchema);

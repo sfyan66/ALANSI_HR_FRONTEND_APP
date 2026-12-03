@@ -1,10 +1,33 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const shiftPeriodSchema = z.object({
-  shiftTemplateId: z.string().min(1),
-  startMinute: z.number().int().min(0).max(1439),
-  endMinute: z.number().int().min(0).max(1439),
-  endDayOffset: z.number().int().min(0),
-  allowEarlyCheckIn: z.boolean(),
-  earlyCheckInMinutes: z.number().int().min(0),
+export const shiftPeriodBaseSchema = Type.Object({
+  shiftTemplateId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  startMinute: Type.Integer({
+    minimum: 0,
+    maximum: 1439,
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  endMinute: Type.Integer({
+    minimum: 0,
+    maximum: 1439,
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  endDayOffset: Type.Integer({
+    minimum: 0,
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  allowEarlyCheckIn: Type.Boolean({
+    errorMessage: defaultErrorMessages.booleanMessage,
+  }),
+  earlyCheckInMinutes: Type.Integer({
+    minimum: 0,
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
 });
+
+export const shiftPeriodCreateSchema = shiftPeriodBaseSchema;
+export const shiftPeriodUpdateSchema = Type.Partial(shiftPeriodBaseSchema);

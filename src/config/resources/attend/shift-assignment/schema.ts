@@ -1,9 +1,28 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const shiftAssignmentSchema = z.object({
-  attendUserId: z.string().min(1),
-  shiftTemplateId: z.string().min(1),
-  attendPolicyId: z.string().min(1),
-  effectiveFrom: z.date(),
-  effectiveTo: z.date().optional(),
+export const shiftAssignmentBaseSchema = Type.Object({
+  attendUserId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  shiftTemplateId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  attendPolicyId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  effectiveFrom: Type.Date({
+    errorMessage: defaultErrorMessages.dateMessage,
+  }),
+  effectiveTo: Type.Optional(
+    Type.Date({
+      errorMessage: defaultErrorMessages.dateMessage,
+    }),
+  ),
 });
+
+export const shiftAssignmentCreateSchema = shiftAssignmentBaseSchema;
+export const shiftAssignmentUpdateSchema = Type.Partial(shiftAssignmentBaseSchema);

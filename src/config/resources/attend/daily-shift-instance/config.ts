@@ -1,6 +1,9 @@
 import { ResourceConfig } from "@/types/resource";
 import { PeriodAttendanceStatus } from "../../enums/period-attendance-status";
-import { dailyShiftInstanceSchema } from "./schema";
+import {
+  dailyShiftInstanceCreateSchema,
+  dailyShiftInstanceUpdateSchema,
+} from "./schema";
 
 export const dailyShiftInstancesResource = {
   name: "daily-shift-instances",
@@ -139,5 +142,8 @@ export const dailyShiftInstancesResource = {
       })),
     },
   ],
-  formSchema: dailyShiftInstanceSchema,
+  schemas: {
+    create: dailyShiftInstanceCreateSchema,
+    update: dailyShiftInstanceUpdateSchema,
+  },
 } satisfies ResourceConfig;

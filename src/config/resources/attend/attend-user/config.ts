@@ -1,6 +1,6 @@
 import { ResourceConfig } from "@/types/resource";
 import { AttendDataSource } from "../../enums/attend-data-source";
-import { attendUserSchema } from "./schema";
+import { attendUserCreateSchema, attendUserUpdateSchema } from "./schema";
 
 export const attendUsersResource = {
   name: "attend-users",
@@ -80,5 +80,5 @@ export const attendUsersResource = {
       form: true,
     },
   ],
-  formSchema: attendUserSchema,
+  schemas: { create: attendUserCreateSchema, update: attendUserUpdateSchema },
 } satisfies ResourceConfig;

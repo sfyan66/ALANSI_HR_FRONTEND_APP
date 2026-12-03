@@ -1,5 +1,5 @@
 import { ResourceConfig } from "@/types/resource";
-import { shiftPeriodSchema } from "./schema";
+import { shiftPeriodCreateSchema, shiftPeriodUpdateSchema } from "./schema";
 
 export const shiftPeriodsResource = {
   name: "shift-periods",
@@ -51,5 +51,5 @@ export const shiftPeriodsResource = {
       form: true,
     },
   ],
-  formSchema: shiftPeriodSchema,
+  schemas: { create: shiftPeriodCreateSchema, update: shiftPeriodUpdateSchema },
 } satisfies ResourceConfig;

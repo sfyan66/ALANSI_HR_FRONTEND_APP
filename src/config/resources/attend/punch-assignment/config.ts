@@ -1,5 +1,8 @@
 import { PunchAssignmentRole } from "../../enums/punch-assignment-role";
-import { punchAssignmentSchema } from "./schema";
+import {
+  punchAssignmentCreateSchema,
+  punchAssignmentUpdateSchema,
+} from "./schema";
 
 export const punchAssignmentsResource = {
   name: "punch-assignments",
@@ -34,5 +37,8 @@ export const punchAssignmentsResource = {
       form: true,
     },
   ],
-  formSchema: punchAssignmentSchema,
+  schemas: {
+    create: punchAssignmentCreateSchema,
+    update: punchAssignmentUpdateSchema,
+  },
 };

@@ -1,21 +1,70 @@
-import { z } from "zod";
+import { Type } from "@sinclair/typebox";
 import { DailyAttendanceStatus } from "../../enums/daily-attendance-status";
+import { defaultErrorMessages } from "@/constants/default-error-messages";
 
-export const dailyAttendanceSchema = z.object({
-  attendUserId: z.string().min(1),
-  workDate: z.date(),
-  status: z.enum(DailyAttendanceStatus),
-  scheduledMinutes: z.number().int(),
-  workedMinutes: z.number().int(),
-  lateMinutes: z.number().int(),
-  earlyLeaveMinutes: z.number().int(),
-  overtimeMinutes: z.number().int(),
-  firstPunchAt: z.date().optional(),
-  lastPunchAt: z.date().optional(),
-  calculationSnapshot: z.record(z.string(), z.unknown()).optional(),
-  calculationVersion: z.number().int(),
-  isManuallyAdjusted: z.boolean(),
-  adjustmentReason: z.string().optional(),
-  adjustedBy: z.string().optional(),
-  adjustedAt: z.date().optional(),
+export const dailyAttendanceBaseSchema = Type.Object({
+  attendUserId: Type.String({
+    minLength: 1,
+    errorMessage: defaultErrorMessages.stringMessage,
+  }),
+  workDate: Type.Date({
+    errorMessage: defaultErrorMessages.dateMessage,
+  }),
+  status: Type.Enum(DailyAttendanceStatus, {
+    errorMessage: defaultErrorMessages.enumMessage,
+  }),
+  scheduledMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  workedMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  lateMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  earlyLeaveMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  overtimeMinutes: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  firstPunchAt: Type.Optional(
+    Type.Date({
+      errorMessage: defaultErrorMessages.dateMessage,
+    }),
+  ),
+  lastPunchAt: Type.Optional(
+    Type.Date({
+      errorMessage: defaultErrorMessages.dateMessage,
+    }),
+  ),
+  calculationSnapshot: Type.Optional(
+    Type.Record(Type.String(), Type.Unknown(), {
+      errorMessage: defaultErrorMessages.objectMessage,
+    }),
+  ),
+  calculationVersion: Type.Integer({
+    errorMessage: defaultErrorMessages.numberMessage,
+  }),
+  isManuallyAdjusted: Type.Boolean({
+    errorMessage: defaultErrorMessages.booleanMessage,
+  }),
+  adjustmentReason: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  adjustedBy: Type.Optional(
+    Type.String({
+      errorMessage: defaultErrorMessages.stringMessage,
+    }),
+  ),
+  adjustedAt: Type.Optional(
+    Type.Date({
+      errorMessage: defaultErrorMessages.dateMessage,
+    }),
+  ),
 });
+
+export const dailyAttendanceCreateSchema = dailyAttendanceBaseSchema;
+export const dailyAttendanceUpdateSchema = Type.Partial(dailyAttendanceBaseSchema);
