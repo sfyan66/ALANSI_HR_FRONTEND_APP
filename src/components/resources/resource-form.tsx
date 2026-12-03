@@ -1,7 +1,6 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import type { ResourceConfig } from "@/types/resource";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -21,12 +20,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { createAjvResolver } from "@/lib/form/create-ajv-resolver";
 
 type ResourceFormProps = {
   resource: ResourceConfig;
   defaultValues?: Record<string, unknown>;
   onSubmitAction: (values: Record<string, unknown>) => void | Promise<void>;
   isLoading?: boolean;
+  formMode: "CREATE" | "UPDATE";
 };
 
 export const ResourceForm = ({
@@ -34,13 +35,17 @@ export const ResourceForm = ({
   defaultValues = {},
   onSubmitAction,
   isLoading = false,
+  formMode,
 }: ResourceFormProps) => {
   const fields = resource.fields.filter((field) => field.form);
 
   const form = useForm({
-    resolver: resource.formSchema
-      ? zodResolver(resource.formSchema)
-      : undefined,
+    resolver: createAjvResolver(
+      formMode === "CREATE"
+        ? resource.schemas?.create
+        : resource.schemas?.update,
+    ),
+    mode: "onChange",
     defaultValues,
   });
 

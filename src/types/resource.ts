@@ -1,5 +1,5 @@
 import type { BaseRecord } from "@refinedev/core";
-import type { ZodObject } from "zod";
+import { TObject } from "@sinclair/typebox";
 
 export type ResourceField<T = BaseRecord> = {
   name: keyof T & string;
@@ -14,10 +14,15 @@ export type ResourceField<T = BaseRecord> = {
   options?: { label: string; value: string | number }[];
 };
 
+export type ResourceTypeboxSchema = TObject;
+
 export type ResourceConfig<T extends BaseRecord = BaseRecord> = {
   name: string;
   label: string;
   primaryKey: keyof T & string;
   fields: ResourceField<T>[];
-  formSchema?: ZodObject<any>;
+  schemas: {
+    create: ResourceTypeboxSchema;
+    update: ResourceTypeboxSchema;
+  };
 };
