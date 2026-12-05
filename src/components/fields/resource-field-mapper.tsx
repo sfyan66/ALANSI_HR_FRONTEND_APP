@@ -1,61 +1,131 @@
-import { ResourceFieldConfig } from "@/types/resource";
-import { DateField, DateTimeField, TimeField } from "./date/date-fields-client";
+"use client";
+
+import type { BaseRecord } from "@refinedev/core";
+import type { FormMode, ResourceFieldConfig } from "@/types/resource";
 import {
-  TextField,
+  BooleanField,
   EmailField,
   NumberField,
   PasswordField,
+  TextField,
   TextareaField,
-  BooleanField,
 } from "./basic/basic-fields-client";
+import { DateField, DateTimeField, TimeField } from "./date/date-fields-client";
 import {
-  SelectField,
+  AsyncRelationField,
   MultiSelectField,
   RelationField,
-  AsyncRelationField,
+  SelectField,
 } from "./selection/selection-fields-client";
+import type { FieldOption } from "./selection/types";
 
-type Props = {
-  field: ResourceFieldConfig;
-  fieldProps: {
-    label: string;
-    value: any;
-    onChange: (...event: any[]) => void;
-    disabled: boolean;
-    required: boolean | undefined;
-    error: string | undefined;
-  };
-  options: {
-    label: string;
-    value: string;
-  }[];
+export type MappedFieldProps = {
+  name: string;
+  label: string;
+  description?: string;
+  placeholder?: string;
+  value: unknown;
+  onChange: (value: unknown) => void;
+  onBlur?: () => void;
+  disabled: boolean;
+  required: boolean | undefined;
+  error: string | undefined;
+  values?: Record<string, unknown>;
+  mode?: FormMode;
 };
 
-export const FieldMapper = ({ field, fieldProps, options }: Props) => {
+type FieldMapperProps<T extends BaseRecord = BaseRecord> = {
+  field: ResourceFieldConfig<T>;
+  fieldProps: MappedFieldProps;
+  options: FieldOption[];
+  loadOptions?: (search: string) => Promise<FieldOption[]>;
+};
+
+export const FieldMapper = <T extends BaseRecord = BaseRecord>({
+  field,
+  fieldProps,
+  options,
+  loadOptions,
+}: FieldMapperProps<T>) => {
+  const stringValue =
+    typeof fieldProps.value === "string" ? fieldProps.value : "";
+
+  const baseInputProps = {
+    label: fieldProps.label,
+    placeholder: fieldProps.placeholder,
+    disabled: fieldProps.disabled,
+    required: fieldProps.required,
+    error: fieldProps.error,
+  };
+
   switch (field.type) {
     case "text":
-      return <TextField {...fieldProps} />;
+      return (
+        <TextField
+          {...baseInputProps}
+          value={stringValue}
+          onChange={fieldProps.onChange}
+        />
+      );
 
     case "email":
-      return <EmailField {...fieldProps} />;
+      return (
+        <EmailField
+          {...baseInputProps}
+          value={stringValue}
+          onChange={fieldProps.onChange}
+        />
+      );
 
     case "number":
-      return <NumberField {...fieldProps} value={fieldProps.value ?? ""} />;
+      return (
+        <NumberField
+          {...baseInputProps}
+          value={typeof fieldProps.value === "number" ? fieldProps.value : undefined}
+          onChange={fieldProps.onChange}
+        />
+      );
 
     case "password":
-      return <PasswordField {...fieldProps} />;
+      return (
+        <PasswordField
+          {...baseInputProps}
+          value={stringValue}
+          onChange={fieldProps.onChange}
+        />
+      );
 
     case "textarea":
-      return <TextareaField {...fieldProps} />;
+      return (
+        <TextareaField
+          {...baseInputProps}
+          value={stringValue}
+          onChange={fieldProps.onChange}
+        />
+      );
 
     case "boolean":
-      return <BooleanField {...fieldProps} value={!!fieldProps.value} />;
+      return (
+        <BooleanField
+          label={fieldProps.label}
+          disabled={fieldProps.disabled}
+          required={fieldProps.required}
+          error={fieldProps.error}
+          value={Boolean(fieldProps.value)}
+          onChange={fieldProps.onChange}
+        />
+      );
 
     case "select":
       return (
         <SelectField
-          {...fieldProps}
-          value={fieldProps.value ?? ""}
+          {...baseInputProps}
+          value={
+            fieldProps.value === undefined || fieldProps.value === null
+              ? ""
+              : String(fieldProps.value)
+          }
+          onChange={fieldProps.onChange}
           options={options}
         />
       );
@@ -63,8 +133,13 @@ export const FieldMapper = ({ field, fieldProps, options }: Props) => {
     case "multi-select":
       return (
         <MultiSelectField
-          {...fieldProps}
-          value={fieldProps.value ?? []}
+          {...baseInputProps}
+          value={
+            Array.isArray(fieldProps.value)
+              ? fieldProps.value.map(String)
+              : []
+          }
+          onChange={fieldProps.onChange}
           options={options}
         />
       );
@@ -72,33 +147,80 @@ export const FieldMapper = ({ field, fieldProps, options }: Props) => {
     case "relation":
       return (
         <RelationField
-          {...fieldProps}
-          value={fieldProps.value ?? null}
+          {...baseInputProps}
+          value={typeof fieldProps.value === "string" ? fieldProps.value : null}
+          onChange={(nextValue) =>
+            fieldProps.onChange(nextValue ?? undefined)
+          }
           options={options}
         />
       );
 
-    case "async-relation":
-      if (!field.loadOptions) {
+    case "async-relation": {
+      const resolvedLoader =
+        loadOptions ??
+        (field.loadOptions
+          ? (search: string) =>
+              field.loadOptions!(search, fieldProps.values as Partial<T>)
+          : undefined);
+
+      if (!resolvedLoader) {
         throw new Error(`Field "${field.name}" requires loadOptions`);
       }
 
       return (
         <AsyncRelationField
-          {...fieldProps}
-          value={fieldProps.value ?? null}
-          loadOptions={field.loadOptions}
+          {...baseInputProps}
+          value={typeof fieldProps.value === "string" ? fieldProps.value : null}
+          onChange={(nextValue) =>
+            fieldProps.onChange(nextValue ?? undefined)
+          }
+          loadOptions={resolvedLoader}
+        />
+      );
+    }
+
+    case "date":
+      return (
+        <DateField
+          label={fieldProps.label}
+          disabled={fieldProps.disabled}
+          required={fieldProps.required}
+          error={fieldProps.error}
+          value={stringValue}
+          onChange={(nextValue) =>
+            fieldProps.onChange(nextValue || undefined)
+          }
         />
       );
 
-    case "date":
-      return <DateField {...fieldProps} value={fieldProps.value ?? ""} />;
-
     case "datetime":
-      return <DateTimeField {...fieldProps} value={fieldProps.value ?? ""} />;
+      return (
+        <DateTimeField
+          label={fieldProps.label}
+          disabled={fieldProps.disabled}
+          required={fieldProps.required}
+          error={fieldProps.error}
+          value={stringValue}
+          onChange={(nextValue) =>
+            fieldProps.onChange(nextValue || undefined)
+          }
+        />
+      );
 
     case "time":
-      return <TimeField {...fieldProps} value={fieldProps.value ?? ""} />;
+      return (
+        <TimeField
+          label={fieldProps.label}
+          disabled={fieldProps.disabled}
+          required={fieldProps.required}
+          error={fieldProps.error}
+          value={stringValue}
+          onChange={(nextValue) =>
+            fieldProps.onChange(nextValue || undefined)
+          }
+        />
+      );
 
     case "custom": {
       if (!field.component) {
@@ -107,10 +229,26 @@ export const FieldMapper = ({ field, fieldProps, options }: Props) => {
 
       const CustomComponent = field.component;
 
-      return <CustomComponent {...fieldProps} {...field.componentProps} />;
+      return (
+        <CustomComponent
+          name={fieldProps.name}
+          label={fieldProps.label}
+          description={fieldProps.description}
+          placeholder={fieldProps.placeholder}
+          value={fieldProps.value}
+          onChange={fieldProps.onChange}
+          onBlur={fieldProps.onBlur}
+          disabled={fieldProps.disabled}
+          required={fieldProps.required}
+          error={fieldProps.error}
+          values={fieldProps.values}
+          mode={fieldProps.mode}
+          {...field.componentProps}
+        />
+      );
     }
 
     default:
-      return <></>;
+      return null;
   }
 };

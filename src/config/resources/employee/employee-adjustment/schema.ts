@@ -17,7 +17,8 @@ export const employeeAdjustmentBaseSchema = Type.Object({
     minLength: 1,
     errorMessage: defaultErrorMessages.stringMessage,
   }),
-  adjsDate: Type.Date({
+  adjsDate: Type.String({
+    format: "date",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   amount: Type.Number({

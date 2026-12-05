@@ -7,7 +7,8 @@ export const dailyShiftInstanceBaseSchema = Type.Object({
     minLength: 1,
     errorMessage: defaultErrorMessages.stringMessage,
   }),
-  workDate: Type.Date({
+  workDate: Type.String({
+    format: "date",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   dailyAttendId: Type.Optional(
@@ -23,10 +24,12 @@ export const dailyShiftInstanceBaseSchema = Type.Object({
   periodNumber: Type.Integer({
     errorMessage: defaultErrorMessages.numberMessage,
   }),
-  scheduledStart: Type.Date({
+  scheduledStart: Type.String({
+    format: "date-time",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
-  scheduledEnd: Type.Date({
+  scheduledEnd: Type.String({
+    format: "date-time",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   lateGraceMinutes: Type.Integer({

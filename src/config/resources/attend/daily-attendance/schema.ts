@@ -7,7 +7,8 @@ export const dailyAttendanceBaseSchema = Type.Object({
     minLength: 1,
     errorMessage: defaultErrorMessages.stringMessage,
   }),
-  workDate: Type.Date({
+  workDate: Type.String({
+    format: "date",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   status: Type.Enum(DailyAttendanceStatus, {
@@ -29,12 +30,14 @@ export const dailyAttendanceBaseSchema = Type.Object({
     errorMessage: defaultErrorMessages.numberMessage,
   }),
   firstPunchAt: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date-time",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),
   lastPunchAt: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date-time",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),
@@ -60,7 +63,8 @@ export const dailyAttendanceBaseSchema = Type.Object({
     }),
   ),
   adjustedAt: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date-time",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),

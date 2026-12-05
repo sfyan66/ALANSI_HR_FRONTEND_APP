@@ -12,11 +12,13 @@ export const employeeBaseSchema = Type.Object({
       errorMessage: defaultErrorMessages.stringMessage,
     }),
   ),
-  firstWorkingDay: Type.Date({
+  firstWorkingDay: Type.String({
+    format: "date",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   lastWorkingDay: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),

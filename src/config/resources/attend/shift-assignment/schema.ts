@@ -14,11 +14,13 @@ export const shiftAssignmentBaseSchema = Type.Object({
     minLength: 1,
     errorMessage: defaultErrorMessages.stringMessage,
   }),
-  effectiveFrom: Type.Date({
+  effectiveFrom: Type.String({
+    format: "date",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   effectiveTo: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),

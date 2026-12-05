@@ -29,12 +29,14 @@ export const deviceCommandExecutionBaseSchema = Type.Object({
     }),
   ),
   requestedAt: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date-time",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),
   respondAt: Type.Optional(
-    Type.Date({
+    Type.String({
+      format: "date-time",
       errorMessage: defaultErrorMessages.dateMessage,
     }),
   ),

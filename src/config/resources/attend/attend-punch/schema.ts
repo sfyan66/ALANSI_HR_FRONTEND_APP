@@ -18,10 +18,12 @@ export const attendPunchBaseSchema = Type.Object({
   pin: Type.String({
     errorMessage: defaultErrorMessages.stringMessage,
   }),
-  punchedAt: Type.Date({
+  punchedAt: Type.String({
+    format: "date-time",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
-  day: Type.Date({
+  day: Type.String({
+    format: "date",
     errorMessage: defaultErrorMessages.dateMessage,
   }),
   time: Type.String({

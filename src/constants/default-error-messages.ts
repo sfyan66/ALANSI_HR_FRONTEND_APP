@@ -4,6 +4,7 @@ export const defaultErrorMessages = {
     minLength: "Must contain at least {{limit}} characters",
     maxLength: "Must contain no more than {{limit}} characters",
     pattern: "Invalid format",
+    format: "Invalid format",
   },
 
   numberMessage: {
@@ -27,6 +28,7 @@ export const defaultErrorMessages = {
 
   dateMessage: {
     type: "Must be a valid date",
+    format: "Must be a valid date",
   },
 
   enumMessage: {
