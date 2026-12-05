@@ -1,5 +1,5 @@
 import type { BaseRecord } from "@refinedev/core";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { TObject } from "@sinclair/typebox";
 
 export type ResourceTypeboxSchema = TObject;
@@ -85,14 +85,97 @@ export type CustomFieldProps = {
   mode?: FormMode;
 };
 
+export type ColumnFormatType =
+  | "text"
+  | "number"
+  | "currency"
+  | "boolean"
+  | "date"
+  | "datetime"
+  | "time"
+  | "badge"
+  | "enum";
+
+export type ColumnBadgeVariant =
+  | "default"
+  | "secondary"
+  | "destructive"
+  | "outline";
+
+export type ColumnFormatOptions = {
+  type?: ColumnFormatType;
+  currency?: string;
+  locale?: string;
+  decimals?: number;
+  trueLabel?: string;
+  falseLabel?: string;
+  badgeVariants?: Record<string, ColumnBadgeVariant>;
+};
+
+export type ColumnAlignment = "start" | "center" | "end";
+
+export type ColumnFilterType = "text" | "select" | "boolean" | "date";
+
+export type ResourceColumnCellContext<T = BaseRecord> = {
+  value: unknown;
+  row: T;
+  column: ResourceColumnConfig<T>;
+};
+
+export type ResourceColumnConfig<T = BaseRecord> = {
+  id?: string;
+  accessorKey?: (keyof T & string) | string;
+  accessorFn?: (row: T) => unknown;
+  header: string | ((context: { columnId: string }) => ReactNode);
+  type?: ResourceFieldType;
+  sortable?: boolean;
+  filterable?: boolean;
+  searchable?: boolean;
+  hidden?: boolean;
+  enableHiding?: boolean;
+  align?: ColumnAlignment;
+  width?: string | number;
+  format?: ColumnFormatOptions | ((value: unknown, row: T) => string);
+  cell?: (context: ResourceColumnCellContext<T>) => ReactNode;
+  options?: ResourceFieldOption[];
+  filterType?: ColumnFilterType;
+};
+
+export type ResourceActionVariant =
+  | "default"
+  | "destructive"
+  | "outline"
+  | "ghost";
+
+export type ResourceActionConfirmConfig<T = BaseRecord> = {
+  title?: string;
+  description?: string | ((row: T) => string);
+  confirmLabel?: string;
+  cancelLabel?: string;
+};
+
+export type ResourceActionConfig<T = BaseRecord> = {
+  id: string;
+  label: string;
+  icon?: ComponentType<{ className?: string }>;
+  variant?: ResourceActionVariant;
+  onClick: (row: T) => void | Promise<void>;
+  hidden?: boolean | ((row: T) => boolean);
+  disabled?: boolean | ((row: T) => boolean);
+  confirm?: ResourceActionConfirmConfig<T>;
+};
+
 export type ResourceFieldConfig<T = BaseRecord> = {
   name: keyof T & string;
   label: string;
   formLabel?: FieldStringResolver<T>;
+  header?: string;
+  accessorKey?: string;
   description?: string;
   placeholder?: string;
   type: ResourceFieldType;
   list?: boolean;
+  listHidden?: boolean;
   show?: boolean;
   form?: boolean;
   order?: number;
@@ -101,6 +184,12 @@ export type ResourceFieldConfig<T = BaseRecord> = {
   className?: string;
   sortable?: boolean;
   filterable?: boolean;
+  searchable?: boolean;
+  filterType?: ColumnFilterType;
+  align?: ColumnAlignment;
+  width?: string | number;
+  format?: ColumnFormatOptions | ((value: unknown, row: T) => string);
+  cell?: (context: ResourceColumnCellContext<T>) => ReactNode;
   hidden?: FieldPredicate<T>;
   visible?: FieldPredicate<T>;
   disabled?: FieldPredicate<T>;
@@ -136,6 +225,8 @@ export type ResourceConfig<T extends BaseRecord = BaseRecord> = {
   label: string;
   primaryKey: keyof T & string;
   fields: ResourceFieldConfig<T>[];
+  columns?: ResourceColumnConfig<T>[];
+  actions?: ResourceActionConfig<T>[];
   sections?: ResourceFormSection[];
   defaultValues?: Partial<T>;
   validate?: FormValidator<T>;
