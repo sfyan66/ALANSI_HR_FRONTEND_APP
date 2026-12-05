@@ -126,7 +126,7 @@ Implement these before creating the generic form.
 
 - [ ] Create ResourceForm component.
 - [ ] Integrate React Hook Form.
-- [ ] Integrate Zod resolver.
+- [ ] Integrate ajv resolver.
 - [ ] Support default values.
 - [ ] Support initial values.
 - [ ] Support form submission.
