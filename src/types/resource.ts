@@ -1,10 +1,38 @@
 import type { BaseRecord } from "@refinedev/core";
-import { TObject } from "@sinclair/typebox";
+import type { ComponentType } from "react";
+import type { TObject } from "@sinclair/typebox";
 
-export type ResourceField<T = BaseRecord> = {
+export type ResourceTypeboxSchema = TObject;
+
+export type ResourceFieldType =
+  | "text"
+  | "email"
+  | "number"
+  | "password"
+  | "textarea"
+  | "boolean"
+  | "select"
+  | "multi-select"
+  | "relation"
+  | "async-relation"
+  | "date"
+  | "datetime"
+  | "time"
+  | "custom";
+
+export type CustomFieldProps = {
+  label: string;
+  value: unknown;
+  onChange: (value: unknown) => void;
+  disabled?: boolean;
+  required?: boolean;
+  error?: string;
+};
+
+export type ResourceFieldConfig<T = BaseRecord> = {
   name: keyof T & string;
   label: string;
-  type: "text" | "number" | "date" | "boolean" | "select";
+  type: ResourceFieldType;
   list?: boolean;
   show?: boolean;
   form?: boolean;
@@ -12,15 +40,16 @@ export type ResourceField<T = BaseRecord> = {
   filterable?: boolean;
   required?: boolean;
   options?: { label: string; value: string | number }[];
+  loadOptions?: (search: string) => Promise<{ label: string; value: string }[]>;
+  component?: ComponentType<CustomFieldProps>;
+  componentProps?: Record<string, unknown>;
 };
-
-export type ResourceTypeboxSchema = TObject;
 
 export type ResourceConfig<T extends BaseRecord = BaseRecord> = {
   name: string;
   label: string;
   primaryKey: keyof T & string;
-  fields: ResourceField<T>[];
+  fields: ResourceFieldConfig<T>[];
   schemas: {
     create: ResourceTypeboxSchema;
     update: ResourceTypeboxSchema;
