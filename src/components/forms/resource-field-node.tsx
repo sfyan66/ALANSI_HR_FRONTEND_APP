@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import type { FormMode, ResourceFieldConfig } from "@/types/resource";
 import { ArrayFieldRenderer } from "./array-field-renderer";
 import { SectionFieldRenderer } from "./section-field-renderer";
+import { getSpanClass } from "./helpers/get-span-class";
 
 export type FieldNodeRendererProps<T extends BaseRecord = BaseRecord> = {
   field: ResourceFieldConfig<T>;
@@ -22,25 +23,6 @@ export type FieldNodeRendererProps<T extends BaseRecord = BaseRecord> = {
   mode: FormMode;
   formDisabled: boolean;
   gridColumns?: 1 | 2;
-};
-
-const getSpanClass = (
-  field: ResourceFieldConfig<BaseRecord>,
-  gridColumns: 1 | 2,
-): string => {
-  if (gridColumns !== 2) return "";
-
-  if (
-    field.colSpan === "full" ||
-    field.colSpan === 2 ||
-    field.type === "array" ||
-    field.type === "object" ||
-    field.type === "textarea"
-  ) {
-    return "md:col-span-2";
-  }
-
-  return "";
 };
 
 export const FieldNodeRenderer = <T extends BaseRecord = BaseRecord>({
@@ -110,8 +92,7 @@ export const FieldNodeRenderer = <T extends BaseRecord = BaseRecord>({
     const loader = field.loadOptions;
     // dependencyKey ensures AsyncRelationField re-fetches only when dependencies change.
     void dependencyKey;
-    return (search: string) =>
-      loader(search, getValues() as Partial<T>);
+    return (search: string) => loader(search, getValues() as Partial<T>);
   }, [field.loadOptions, dependencyKey, getValues]);
 
   if (!isVisible) {

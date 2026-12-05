@@ -28,10 +28,7 @@ export const SectionFieldRenderer = ({
   return (
     <fieldset
       disabled={disabled}
-      className={cn(
-        "rounded-lg border bg-card p-4 space-y-4",
-        field.className,
-      )}
+      className={cn("rounded-lg border bg-card p-4 space-y-4", field.className)}
     >
       <div className="space-y-1">
         <legend className="px-1 text-sm font-semibold">{label}</legend>

@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { FormMode, ResourceFieldConfig } from "@/types/resource";
 import { FieldNodeRenderer } from "./resource-field-node";
+import { getErrorMessageAtPath } from "./helpers/get-array-field-error-message-at-path";
 
 type ArrayFieldRendererProps = {
   field: ResourceFieldConfig<BaseRecord>;
@@ -21,42 +22,6 @@ type ArrayFieldRendererProps = {
   disabled?: boolean;
   formValues: Record<string, unknown>;
   mode: FormMode;
-};
-
-const getErrorMessageAtPath = (
-  errors: Record<string, unknown>,
-  path: string,
-): string | undefined => {
-  const keys = path.split(".").filter(Boolean);
-  let current: unknown = errors;
-
-  for (const key of keys) {
-    if (current === null || current === undefined || typeof current !== "object") {
-      return undefined;
-    }
-    current = (current as Record<string, unknown>)[key];
-  }
-
-  if (
-    current &&
-    typeof current === "object" &&
-    "message" in current &&
-    typeof (current as { message?: unknown }).message === "string"
-  ) {
-    return (current as { message: string }).message;
-  }
-
-  // RHF stores root array errors under `.root` in some versions.
-  if (
-    current &&
-    typeof current === "object" &&
-    "root" in current &&
-    (current as { root?: { message?: unknown } }).root?.message
-  ) {
-    return String((current as { root: { message: unknown } }).root.message);
-  }
-
-  return undefined;
 };
 
 export const ArrayFieldRenderer = ({
@@ -82,7 +47,8 @@ export const ArrayFieldRenderer = ({
 
   const minItems = field.minItems ?? 0;
   const maxItems = field.maxItems;
-  const canAdd = !disabled && (maxItems === undefined || fields.length < maxItems);
+  const canAdd =
+    !disabled && (maxItems === undefined || fields.length < maxItems);
   const canRemove = !disabled && fields.length > minItems;
 
   const handleAdd = () => {
@@ -177,9 +143,7 @@ export const ArrayFieldRenderer = ({
         </div>
       )}
 
-      {arrayError && (
-        <p className="text-sm text-destructive">{arrayError}</p>
-      )}
+      {arrayError && <p className="text-sm text-destructive">{arrayError}</p>}
     </div>
   );
 };
