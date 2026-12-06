@@ -1,3 +1,4 @@
+import type { ResourceConfig } from "@/types/resource";
 import { PunchAssignmentRole } from "../../enums/punch-assignment-role";
 import {
   punchAssignmentCreateSchema,
@@ -41,4 +42,4 @@ export const punchAssignmentsResource = {
     create: punchAssignmentCreateSchema,
     update: punchAssignmentUpdateSchema,
   },
-};
+} satisfies ResourceConfig;

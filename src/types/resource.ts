@@ -70,6 +70,12 @@ export type ResourceFormSection = {
   defaultCollapsed?: boolean;
 };
 
+export type ResourceShowFieldProps<T = BaseRecord> = {
+  field: ResourceFieldConfig<T>;
+  value: unknown;
+  record: T;
+};
+
 export type CustomFieldProps = {
   name?: string;
   label: string;
@@ -218,6 +224,8 @@ export type ResourceFieldConfig<T = BaseRecord> = {
   validate?: FieldValidator<T>;
   component?: ComponentType<CustomFieldProps>;
   componentProps?: Record<string, unknown>;
+  showComponent?: ComponentType<ResourceShowFieldProps<T>>;
+  renderShow?: (context: ResourceShowFieldProps<T>) => ReactNode;
 };
 
 export type ResourceConfig<T extends BaseRecord = BaseRecord> = {
