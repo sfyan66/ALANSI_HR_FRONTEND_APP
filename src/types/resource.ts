@@ -228,10 +228,16 @@ export type ResourceFieldConfig<T = BaseRecord> = {
   renderShow?: (context: ResourceShowFieldProps<T>) => ReactNode;
 };
 
+export type ResourceIdType = "string" | "number" | "uuid";
+
 export type ResourceConfig<T extends BaseRecord = BaseRecord> = {
   name: string;
   label: string;
   primaryKey: keyof T & string;
+  group?: string;
+  hideInNav?: boolean;
+  navOrder?: number;
+  idType?: ResourceIdType;
   fields: ResourceFieldConfig<T>[];
   columns?: ResourceColumnConfig<T>[];
   actions?: ResourceActionConfig<T>[];
