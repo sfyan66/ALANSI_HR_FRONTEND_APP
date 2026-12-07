@@ -6,7 +6,7 @@ import {
 } from "./schema";
 
 export const attendDeviceCommandsResource = {
-  name: "attend-device-commands",
+  name: "attend_device_commands",
   label: "Device Commands",
   primaryKey: "deviceCommandId",
 

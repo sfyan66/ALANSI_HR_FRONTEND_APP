@@ -5,7 +5,7 @@ import {
 } from "./schema";
 
 export const shiftAssignmentsResource = {
-  name: "shift-assignments",
+  name: "shift_assignments",
   label: "Shift Assignments",
   primaryKey: "shiftAssigntId",
 

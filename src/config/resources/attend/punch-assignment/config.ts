@@ -6,7 +6,7 @@ import {
 } from "./schema";
 
 export const punchAssignmentsResource = {
-  name: "punch-assignments",
+  name: "punch_assignments",
   label: "Punch Assignments",
   primaryKey: "punchAssignId",
 

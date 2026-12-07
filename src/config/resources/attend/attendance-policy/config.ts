@@ -6,7 +6,7 @@ import {
 } from "./schema";
 
 export const attendancePoliciesResource = {
-  name: "attendance-policies",
+  name: "attendance_policies",
   label: "Attendance Policies",
   primaryKey: "attendPolicyId",
 

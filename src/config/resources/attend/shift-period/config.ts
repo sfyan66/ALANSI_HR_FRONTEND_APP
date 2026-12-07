@@ -2,7 +2,7 @@ import { ResourceConfig } from "@/types/resource";
 import { shiftPeriodCreateSchema, shiftPeriodUpdateSchema } from "./schema";
 
 export const shiftPeriodsResource = {
-  name: "shift-periods",
+  name: "shift_periods",
   label: "Shift Periods",
   primaryKey: "shiftPeriodId",
 

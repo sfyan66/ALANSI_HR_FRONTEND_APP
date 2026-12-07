@@ -6,7 +6,7 @@ import {
 } from "./schema";
 
 export const deviceCommandExecutionsResource = {
-  name: "device-command-executions",
+  name: "device_command_executions",
   label: "Device Command Executions",
   primaryKey: "commandExecutionId",
 

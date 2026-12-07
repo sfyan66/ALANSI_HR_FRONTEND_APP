@@ -3,7 +3,7 @@ import { AttendDataSource } from "../../enums/attend-data-source";
 import { attendUserCreateSchema, attendUserUpdateSchema } from "./schema";
 
 export const attendUsersResource = {
-  name: "attend-users",
+  name: "attend_users",
   label: "Attendance Users",
   primaryKey: "attendUserId",
 

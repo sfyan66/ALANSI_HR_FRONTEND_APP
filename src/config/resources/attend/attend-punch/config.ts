@@ -3,7 +3,7 @@ import { attendPunchCreateSchema, attendPunchUpdateSchema } from "./schema";
 import { AttendDataSource } from "../../enums/attend-data-source";
 
 export const attendPunchesResource = {
-  name: "attend-punches",
+  name: "attend_punches",
   label: "Attendance Punches",
   primaryKey: "punchId",
 

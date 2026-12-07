@@ -5,7 +5,7 @@ import {
 } from "./schema";
 
 export const employeeAccountsResource = {
-  name: "employee-accounts",
+  name: "employee_accounts",
   label: "Employee Accounts",
   primaryKey: "empAccountId",
 

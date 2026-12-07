@@ -2,7 +2,7 @@ import { ResourceConfig } from "@/types/resource";
 import { shiftTemplateCreateSchema, shiftTemplateUpdateSchema } from "./schema";
 
 export const shiftTemplatesResource = {
-  name: "shift-templates",
+  name: "shift_templates",
   label: "Shift Templates",
   primaryKey: "shiftTemplateId",
 

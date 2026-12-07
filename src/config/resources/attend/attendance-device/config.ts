@@ -6,7 +6,7 @@ import {
 import { AttendanceDeviceModel } from "../../enums/attendance-device-model";
 
 export const attendanceDevicesResource = {
-  name: "attendance-devices",
+  name: "attendance_devices",
   label: "Attendance Devices",
   primaryKey: "deviceId",
 

@@ -6,7 +6,7 @@ import {
 } from "./schema";
 
 export const dailyAttendancesResource = {
-  name: "daily-attendances",
+  name: "daily_attendances",
   label: "Daily Attendances",
   primaryKey: "dailyAttendId",
 

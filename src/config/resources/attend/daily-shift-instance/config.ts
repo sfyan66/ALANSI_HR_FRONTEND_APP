@@ -6,7 +6,7 @@ import {
 } from "./schema";
 
 export const dailyShiftInstancesResource = {
-  name: "daily-shift-instances",
+  name: "daily_shift_instances",
   label: "Daily Shift Instances",
   primaryKey: "dailyShiftInstanceId",
 
