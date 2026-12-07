@@ -217,9 +217,7 @@ export type ResourceFieldConfig<T = BaseRecord> = {
   emptyMessage?: string;
   minItems?: number;
   maxItems?: number;
-  itemDefaultValue?:
-    | Record<string, unknown>
-    | (() => Record<string, unknown>);
+  itemDefaultValue?: Record<string, unknown> | (() => Record<string, unknown>);
   fields?: ResourceFieldConfig<Record<string, unknown>>[];
   validate?: FieldValidator<T>;
   component?: ComponentType<CustomFieldProps>;
@@ -230,9 +228,18 @@ export type ResourceFieldConfig<T = BaseRecord> = {
 
 export type ResourceIdType = "string" | "number" | "uuid";
 
+export interface ResourceCapabilities {
+  readonly list: boolean;
+  readonly show: boolean;
+  readonly create: boolean;
+  readonly update: boolean;
+  readonly delete: boolean;
+}
+
 export type ResourceConfig<T extends BaseRecord = BaseRecord> = {
   name: string;
   label: string;
+  readonly capabilities?: Partial<ResourceCapabilities>;
   primaryKey: keyof T & string;
   group?: string;
   hideInNav?: boolean;

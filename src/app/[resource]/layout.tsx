@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { assertValidResource } from "@/lib/routing/assert-valid-resource";
 import { getResourceStaticParams } from "@/lib/routing/get-resource-static-params";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return getResourceStaticParams();
 }

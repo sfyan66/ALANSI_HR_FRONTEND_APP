@@ -5,25 +5,32 @@ export type ResourceIconName =
   | "folder"
   | "users"
   | "wallet"
-  | "credit-card"
+  | "credit_card"
   | "sliders"
   | "cpu"
-  | "shield-check"
-  | "user-check"
+  | "shield_check"
+  | "user_check"
   | "fingerprint"
   | "terminal"
-  | "play-circle"
-  | "calendar-clock"
+  | "play_circle"
+  | "calendar_clock"
   | "clock"
-  | "calendar-range"
-  | "calendar-days"
-  | "clipboard-check"
+  | "calendar_range"
+  | "calendar_days"
+  | "clipboard_check"
   | "link";
 
+export type ResourceGroup =
+  | "Employee Management"
+  | "Attendance & Shifts"
+  | "Employee Attendance"
+  | "Attendance Device Management";
+
 export type ResourceNavMeta = {
-  group: string;
+  group: ResourceGroup;
   order: number;
   icon: ResourceIconName;
+  href?: string;
   idType?: ResourceIdType;
 };
 
@@ -43,78 +50,78 @@ export const resourceNavMeta: Record<string, ResourceNavMeta> = {
     order: 30,
     icon: "users",
   },
-  "employee-main-accounts": {
+  employee_main_accounts: {
     group: "Employee Management",
     order: 40,
     icon: "wallet",
   },
-  "employee-accounts": {
+  employee_accounts: {
     group: "Employee Management",
     order: 50,
-    icon: "credit-card",
+    icon: "credit_card",
   },
-  "employee-adjustments": {
+  employee_adjustments: {
     group: "Employee Management",
     order: 60,
     icon: "sliders",
   },
-  "attendance-devices": {
-    group: "Attendance & Shifts",
+  attendance_devices: {
+    group: "Attendance Device Management",
     order: 10,
     icon: "cpu",
   },
-  "attendance-policies": {
+  attendance_policies: {
     group: "Attendance & Shifts",
     order: 20,
-    icon: "shield-check",
+    icon: "shield_check",
   },
-  "attend-users": {
+  attend_users: {
     group: "Attendance & Shifts",
     order: 30,
-    icon: "user-check",
+    icon: "user_check",
   },
-  "attend-punches": {
-    group: "Attendance & Shifts",
+  attend_punches: {
+    group: "Employee Attendance",
     order: 40,
     icon: "fingerprint",
     idType: "number",
   },
-  "attend-device-commands": {
-    group: "Attendance & Shifts",
+  attend_device_commands: {
+    group: "Attendance Device Management",
     order: 50,
     icon: "terminal",
   },
-  "device-command-executions": {
-    group: "Attendance & Shifts",
+  device_command_executions: {
+    group: "Attendance Device Management",
     order: 60,
-    icon: "play-circle",
+    icon: "play_circle",
   },
-  "shift-templates": {
+  shift_templates: {
     group: "Attendance & Shifts",
     order: 70,
-    icon: "calendar-clock",
+    icon: "calendar_clock",
   },
-  "shift-periods": {
+  shift_periods: {
     group: "Attendance & Shifts",
     order: 80,
     icon: "clock",
   },
-  "shift-assignments": {
+  shift_assignments: {
     group: "Attendance & Shifts",
     order: 90,
-    icon: "calendar-range",
+    icon: "calendar_range",
   },
-  "daily-shift-instances": {
+  daily_shift_instances: {
     group: "Attendance & Shifts",
     order: 100,
-    icon: "calendar-days",
+    icon: "calendar_days",
   },
-  "daily-attendances": {
-    group: "Attendance & Shifts",
+  daily_attendances: {
+    group: "Employee Attendance",
     order: 110,
-    icon: "clipboard-check",
+    icon: "clipboard_check",
   },
-  "punch-assignments": {
+  punch_assignments: {
     group: "Attendance & Shifts",
     order: 120,
     icon: "link",

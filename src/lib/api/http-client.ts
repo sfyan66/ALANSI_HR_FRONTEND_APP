@@ -36,31 +36,36 @@ export const request = async <T>(
   endpoint: string,
   options: RequestOptions = {},
 ): Promise<T> => {
-  const { auth = true, headers, ...fetchOptions } = options;
+  try {
+    const { auth = false, headers, ...fetchOptions } = options;
 
-  const requestHeaders = new Headers(headers);
+    const requestHeaders = new Headers(headers);
 
-  if (!requestHeaders.has("Content-Type") && fetchOptions.body) {
-    requestHeaders.set("Content-Type", "application/json");
-  }
-
-  requestHeaders.set("Accept", "application/json");
-
-  if (auth) {
-    const token = getAuthToken();
-
-    if (token) {
-      requestHeaders.set("Authorization", `Bearer ${token}`);
+    if (!requestHeaders.has("Content-Type") && fetchOptions.body) {
+      requestHeaders.set("Content-Type", "application/json");
     }
+
+    requestHeaders.set("Accept", "application/json");
+
+    if (auth) {
+      const token = getAuthToken();
+
+      if (token) {
+        requestHeaders.set("Authorization", `Bearer ${token}`);
+      }
+    }
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...fetchOptions,
+      headers: requestHeaders,
+      credentials: "include",
+    });
+
+    return handleResponse<T>(response);
+  } catch (error) {
+    console.error(error);
+    throw error;
   }
-
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...fetchOptions,
-    headers: requestHeaders,
-    credentials: "include",
-  });
-
-  return handleResponse<T>(response);
 };
 
 export const api = {

@@ -6,7 +6,11 @@ export const attendPunchesResource = {
   name: "attend_punches",
   label: "Attendance Punches",
   primaryKey: "punchId",
-
+  capabilities: {
+    create: false,
+    update: false,
+    delete: false,
+  },
   fields: [
     {
       name: "attendUserId",

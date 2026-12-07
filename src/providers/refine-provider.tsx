@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { getRefineResources } from "@/config/resources";
 import { dataProvider } from "@/lib/api/data-provider";
 import { notificationProvider } from "./notification-provider";
+import { getRefineAccessControlProvider } from "./refine-access-control-provider";
 
 type RefineProviderProps = {
   children: ReactNode;
@@ -20,6 +21,7 @@ export const RefineProvider = ({ children }: RefineProviderProps) => {
         notificationProvider={notificationProvider}
         routerProvider={routerProvider}
         resources={getRefineResources()}
+        accessControlProvider={getRefineAccessControlProvider()}
         options={{
           syncWithLocation: false,
           disableTelemetry: true,
